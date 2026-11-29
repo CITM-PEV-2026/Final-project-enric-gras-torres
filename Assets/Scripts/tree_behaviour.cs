@@ -4,6 +4,7 @@ public class tree_behaviour : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public GameObject leafsContainer;
+    public float worldModifier = -0.1f;
     void Start()
     {
         
@@ -27,6 +28,8 @@ public class tree_behaviour : MonoBehaviour
                 rb.isKinematic = false;
                 rb.useGravity = true;
             }
+
+            world_manager.Instance.AddModifier(worldModifier);
 
             Destroy(collision.gameObject);
         }

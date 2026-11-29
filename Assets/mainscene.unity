@@ -2229,6 +2229,51 @@ MonoBehaviour:
   bulletSpeed: 10
   cameraTransform: {fileID: 330585546}
   bullet: {fileID: 4789965091208906027, guid: 0565ec4523595954db718c755eccad8c, type: 3}
+--- !u!1 &1239782785
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1239782787}
+  - component: {fileID: 1239782786}
+  m_Layer: 0
+  m_Name: WorldManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1239782786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239782785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff7b424449d1f3b408e5617f815b2c68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::world_manager
+  worldState: 0
+--- !u!4 &1239782787
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239782785}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.21149, y: 1.70456, z: 2.75747}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1261824386
 GameObject:
   m_ObjectHideFlags: 0
@@ -2904,6 +2949,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   leafsContainer: {fileID: 1797797537045245486}
+  worldModifier: -0.1
 --- !u!64 &1733041164
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5355,3 +5401,4 @@ SceneRoots:
   - {fileID: 790065449}
   - {fileID: 1409261537}
   - {fileID: 1432315851}
+  - {fileID: 1239782787}
