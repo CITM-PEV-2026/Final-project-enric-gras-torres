@@ -13,7 +13,7 @@ public class tree_behaviour : MonoBehaviour
     public GameObject leafsContainer;
     public GameObject applesContainerPrefab;
     private GameObject applesContainer;
-    public float worldModifier = 0.1f;
+    private float worldModifier = 0.1f;
     public States state = States.Neutral;
 
     private Vector3[] initialLeafsPosition;
@@ -104,7 +104,7 @@ public class tree_behaviour : MonoBehaviour
                 //Vector3 applesOffset = new Vector3(25.39413f, -0.2f, -4.07702f);
                 Vector3 applesOffset = new Vector3(8.11413f, -0.23f, -4.53002f);
                 Vector3 spawnPosition = transform.TransformPoint(applesOffset);
-                applesContainer = Instantiate(applesContainerPrefab, spawnPosition, Quaternion.identity);
+                applesContainer = Instantiate(applesContainerPrefab, spawnPosition, transform.rotation);
                 applesContainer.transform.SetParent(this.transform);
                 //GameObject apples = Instantiate(applesContainerPrefab, transform);
                 //apples.transform.localPosition = applesOffset;
