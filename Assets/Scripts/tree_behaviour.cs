@@ -128,6 +128,8 @@ public class tree_behaviour : MonoBehaviour
 
                 ResetLeafs();
 
+                world_manager.Instance.AddModifier(worldModifier);
+
                 state = States.Neutral;
             }
         }
