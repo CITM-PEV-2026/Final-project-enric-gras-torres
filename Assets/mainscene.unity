@@ -1770,6 +1770,7 @@ MonoBehaviour:
   leafsContainer: {fileID: 297808609}
   applesContainerPrefab: {fileID: 5099835034780516913, guid: 9ea33ef7a84a47440a16a12ca704a4ab, type: 3}
   worldModifier: -0.1
+  state: 0
 --- !u!4 &243967995
 Transform:
   m_ObjectHideFlags: 0
@@ -4491,6 +4492,7 @@ MonoBehaviour:
   leafsContainer: {fileID: 2095622746}
   applesContainerPrefab: {fileID: 5099835034780516913, guid: 9ea33ef7a84a47440a16a12ca704a4ab, type: 3}
   worldModifier: -0.1
+  state: 0
 --- !u!4 &637484421
 Transform:
   m_ObjectHideFlags: 0
@@ -9874,6 +9876,7 @@ MonoBehaviour:
   leafsContainer: {fileID: 526533260}
   applesContainerPrefab: {fileID: 5099835034780516913, guid: 9ea33ef7a84a47440a16a12ca704a4ab, type: 3}
   worldModifier: -0.1
+  state: 0
 --- !u!4 &1251708255
 Transform:
   m_ObjectHideFlags: 0
@@ -10125,6 +10128,7 @@ MonoBehaviour:
   leafsContainer: {fileID: 1489318154}
   applesContainerPrefab: {fileID: 5099835034780516913, guid: 9ea33ef7a84a47440a16a12ca704a4ab, type: 3}
   worldModifier: -0.1
+  state: 0
 --- !u!4 &1288096328
 Transform:
   m_ObjectHideFlags: 0
@@ -13015,6 +13019,7 @@ MonoBehaviour:
   leafsContainer: {fileID: 1797797537045245486}
   applesContainerPrefab: {fileID: 5099835034780516913, guid: 9ea33ef7a84a47440a16a12ca704a4ab, type: 3}
   worldModifier: -0.1
+  state: 0
 --- !u!64 &1733041164
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -13756,6 +13761,7 @@ MonoBehaviour:
   leafsContainer: {fileID: 722943269}
   applesContainerPrefab: {fileID: 5099835034780516913, guid: 9ea33ef7a84a47440a16a12ca704a4ab, type: 3}
   worldModifier: -0.1
+  state: 0
 --- !u!1 &1835823230
 GameObject:
   m_ObjectHideFlags: 0
