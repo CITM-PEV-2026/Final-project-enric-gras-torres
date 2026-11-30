@@ -1,14 +1,25 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum StaffType
+{
+    Human,  // 0
+    Angel,  // 1
+    Demon   // 2
+}
+
 public class staff : MonoBehaviour
 {
     public float bulletSpeed;
     private MyActions controls;
     private CharacterController controller;
     private Vector3 direction;
+    
     [SerializeField] private Transform cameraTransform;
-    public GameObject bullet;
+    public GameObject distopicBullet;
+    public GameObject utopicBullet;
+
+    public StaffType staffType = StaffType.Human;
 
     private void Awake()
     {
@@ -42,11 +53,18 @@ public class staff : MonoBehaviour
 
     private void CastSpell()
     {
+        if (staffType == StaffType.Human) return;
+
         direction = cameraTransform.forward;
 
         Vector3 spawnPosition = cameraTransform.position + direction * 1f;
 
-        GameObject newBullet = Instantiate(bullet, spawnPosition, cameraTransform.rotation);
+        GameObject bulletPrefab = null;
+
+        if (staffType == StaffType.Angel) bulletPrefab = utopicBullet;
+        else if (staffType == StaffType.Demon) bulletPrefab = distopicBullet;
+
+        GameObject newBullet = Instantiate(bulletPrefab, spawnPosition, cameraTransform.rotation);
         newBullet.GetComponent<Rigidbody>().AddForce(direction * bulletSpeed, ForceMode.VelocityChange);
 
         Destroy(newBullet, 3f);

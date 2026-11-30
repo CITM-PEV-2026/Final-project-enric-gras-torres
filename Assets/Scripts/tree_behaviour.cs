@@ -1,10 +1,47 @@
 using UnityEngine;
 
+public enum States
+{
+    Neutral,
+    Distopic,
+    Utopic
+}
+
 public class tree_behaviour : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public GameObject leafsContainer;
-    public float worldModifier = -0.1f;
+    public GameObject applesContainerPrefab;
+    private GameObject applesContainer;
+    public float worldModifier = 0.1f;
+    public States state = States.Neutral;
+
+    private Vector3[] initialLeafsPosition;
+    private Quaternion[] initialLeafsRotation;
+
+    private void Awake()
+    {
+        int count = leafsContainer.transform.childCount;
+        initialLeafsPosition = new Vector3[count];
+        initialLeafsRotation = new Quaternion[count];
+
+        for (int i = 0; i < count; i++)
+        {
+            Transform leaf = leafsContainer.transform.GetChild(i);
+            initialLeafsPosition[i] = leaf.localPosition;
+            initialLeafsRotation[i] = leaf.localRotation;
+        }
+    }
+
+    public void ResetLeafs()
+    {
+        for (int i = 0; i < initialLeafsPosition.Length; i++)
+        {
+            Transform leaf = leafsContainer.transform.GetChild(i);
+            leaf.SetLocalPositionAndRotation(initialLeafsPosition[i], initialLeafsRotation[i]);
+        }
+    }
+
     void Start()
     {
         
@@ -18,20 +55,80 @@ public class tree_behaviour : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        // DISTOPIC BEHAVIOUR
         if (collision.gameObject.tag == "Distopic Bullet")
         {
-            Debug.Log("Tree Distopic");
-            Rigidbody[] childrenRigidbodies = leafsContainer.GetComponentsInChildren<Rigidbody>();
-
-            foreach (Rigidbody rb in childrenRigidbodies)
+            if (state == States.Neutral)
             {
-                rb.isKinematic = false;
-                rb.useGravity = true;
+                Debug.Log("Tree Distopic");
+                Rigidbody[] childrenRigidbodies = leafsContainer.GetComponentsInChildren<Rigidbody>();
+
+                foreach (Rigidbody rb in childrenRigidbodies)
+                {
+                    rb.isKinematic = false;
+                    rb.useGravity = true;
+                }
+
+                world_manager.Instance.AddModifier(-worldModifier);
+
+                Destroy(collision.gameObject);
+
+                state = States.Distopic;
             }
+            else if (state == States.Utopic)
+            {
+                if (applesContainer == null) return;
 
-            world_manager.Instance.AddModifier(worldModifier);
+                Rigidbody[] applesRigidbodies = applesContainer.GetComponentsInChildren<Rigidbody>();
 
-            Destroy(collision.gameObject);
+                foreach (Rigidbody rb in applesRigidbodies)
+                {
+                    rb.isKinematic = false;
+                    rb.useGravity = true;
+                }
+
+                world_manager.Instance.AddModifier(-worldModifier);
+
+                state = States.Neutral;
+            }
+        }
+
+        // UTOPIC BEHAVIOUR
+        if (collision.gameObject.tag == "Utopic Bullet")
+        {
+            if (state == States.Neutral)
+            {
+                if (applesContainer != null) Destroy(applesContainer);
+
+                Debug.Log("Tree Utopic");
+                //Vector3 applesOffset = new Vector3(25.39413f, -0.2f, -4.07702f);
+                Vector3 applesOffset = new Vector3(8.11413f, -0.23f, -4.53002f);
+                Vector3 spawnPosition = transform.TransformPoint(applesOffset);
+                applesContainer = Instantiate(applesContainerPrefab, spawnPosition, Quaternion.identity);
+                //GameObject apples = Instantiate(applesContainerPrefab, transform);
+                //apples.transform.localPosition = applesOffset;
+
+                world_manager.Instance.AddModifier(worldModifier);
+
+                Destroy(collision.gameObject);
+
+                state = States.Utopic;
+            }
+            else if (state == States.Distopic)
+            {
+
+                Rigidbody[] childrenRigidbodies = leafsContainer.GetComponentsInChildren<Rigidbody>();
+
+                foreach (Rigidbody rb in childrenRigidbodies)
+                {
+                    rb.isKinematic = true;
+                    rb.useGravity = false;
+                }
+
+                ResetLeafs();
+
+                state = States.Neutral;
+            }
         }
     }
 }

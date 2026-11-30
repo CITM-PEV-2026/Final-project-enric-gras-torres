@@ -7,6 +7,7 @@ TagManager:
   - CameraTarget
   - Distopic Bullet
   - Utopic Bullet
+  - Apple Mesh
   layers:
   - Default
   - TransparentFX
