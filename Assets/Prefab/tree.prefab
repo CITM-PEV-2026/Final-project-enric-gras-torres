@@ -11199,7 +11199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   leafsContainer: {fileID: 13573245788701374}
   applesContainer: {fileID: 1776244220872164170}
-  state: 0
+  childrenParticleSystem: {fileID: 1284846292707067694, guid: a87ed891f4979fb47b25e25f146cbc0b, type: 3}
 --- !u!54 &5032133698547571375
 Rigidbody:
   m_ObjectHideFlags: 0
