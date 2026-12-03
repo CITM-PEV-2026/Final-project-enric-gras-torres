@@ -1,4 +1,6 @@
 using UnityEngine;
+using static Unity.VisualScripting.Metadata;
+using static UnityEditor.PlayerSettings;
 
 public enum States
 {
@@ -13,7 +15,7 @@ public class tree_behaviour : MonoBehaviour
     public GameObject leafsContainer;
     public GameObject applesContainer;
     private float worldModifier = 0.1f;
-    public States state = States.Neutral;
+    private States state = States.Neutral;
 
     private Vector3[] initialLeafsPosition;
     private Quaternion[] initialLeafsRotation;
@@ -21,6 +23,7 @@ public class tree_behaviour : MonoBehaviour
     private Rigidbody[] appleBodies;
     private Vector3[] initialApplesPosition;
     private Quaternion[] initialApplesRotation;
+    public ParticleSystem childrenParticleSystem;
 
     private void Awake()
     {
@@ -70,7 +73,7 @@ public class tree_behaviour : MonoBehaviour
         {
             Rigidbody rb = appleBodies[i];
 
-            rb.linearVelocity = Vector3.zero;   // Unity 2022 o anterior: rb.velocity
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.useGravity = false;
             rb.isKinematic = true;
@@ -79,6 +82,41 @@ public class tree_behaviour : MonoBehaviour
         }
 
         Physics.SyncTransforms();
+    }
+
+    public void ParticlesAtChildren(string children)
+    {
+        if (children == "Apples")
+        {
+            for (int i = 0; i < appleBodies.Length; i++)
+            {
+                GameObject apple = appleBodies[i].gameObject;
+                ParticlesAtChildPosition(apple.transform.position, children);
+            }
+        }
+        else if (children == "Leafs")
+        {
+            for (int i = 0; i < initialLeafsPosition.Length; i++)
+            {
+                GameObject leaf = leafsContainer.transform.GetChild(i).gameObject;
+                ParticlesAtChildPosition(leaf.transform.position, children);
+            }
+        }
+    }
+
+    public void ParticlesAtChildPosition(Vector3 pos, string children)
+    {
+        ParticleSystem newParticleSystem = Instantiate(childrenParticleSystem.gameObject, pos, Quaternion.identity).GetComponent<ParticleSystem>();
+        ParticleSystem.MainModule main = newParticleSystem.main;
+
+        if (children == "Apples")
+        {            
+            main.startColor = Color.red;
+        }
+        else if (children == "Leafs")
+        {
+            main.startColor = Color.green;
+        }
     }
 
     void Start()
@@ -120,6 +158,8 @@ public class tree_behaviour : MonoBehaviour
                     rb.useGravity = true;
                 }
 
+                ParticlesAtChildren("Leafs");
+
                 world_manager.Instance.AddModifier(-worldModifier);
 
                 Destroy(collision.gameObject);
@@ -137,6 +177,8 @@ public class tree_behaviour : MonoBehaviour
                     rb.isKinematic = false;
                     rb.useGravity = true;
                 }
+
+                ParticlesAtChildren("Apples");
 
                 world_manager.Instance.AddModifier(-worldModifier);
 
@@ -162,6 +204,7 @@ public class tree_behaviour : MonoBehaviour
                 
                 AppleRenderersEnabled(true);
                 ResetApples();
+                ParticlesAtChildren("Apples");
 
                 world_manager.Instance.AddModifier(worldModifier);
 
@@ -181,6 +224,7 @@ public class tree_behaviour : MonoBehaviour
                 }
 
                 ResetLeafs();
+                ParticlesAtChildren("Leafs");
 
                 world_manager.Instance.AddModifier(worldModifier);
 
