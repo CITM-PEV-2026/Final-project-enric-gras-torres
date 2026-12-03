@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -17,6 +18,7 @@ public class world_manager : MonoBehaviour
     public bool debugMode = false;
     private MyActions controls;
     public GameObject player;
+    public Canvas canvas;
 
     private void Awake()
     {
@@ -49,13 +51,13 @@ public class world_manager : MonoBehaviour
 
     private void OnEnable()
     {
-        controls.CharacterController.Enable();
+        controls.DebugMode.Enable();
         controls.DebugMode.PlayerType.performed += OnPlayerTypeChange;
     }
 
     private void OnDisable() {
         controls.DebugMode.PlayerType.performed -= OnPlayerTypeChange;
-        controls.CharacterController.Disable();
+        controls.DebugMode.Disable();
     }
 
     private void OnPlayerTypeChange(InputAction.CallbackContext context)
@@ -69,16 +71,22 @@ public class world_manager : MonoBehaviour
         {
             case KeyControl key when key.keyCode == Key.Digit1:
                 ChangeStaffType(StaffType.Human);
+                ChangeDebugDisplay(GetStaffType().ToString(), Color.yellow);
                 break;
 
             case KeyControl key when key.keyCode == Key.Digit2:
                 ChangeStaffType(StaffType.Angel);
+                ChangeDebugDisplay(GetStaffType().ToString(), Color.green);
                 break;
 
             case KeyControl key when key.keyCode == Key.Digit3:
                 ChangeStaffType(StaffType.Demon);
+                ChangeDebugDisplay(GetStaffType().ToString(), Color.red);
                 break;
-        }
+        }              
+
+        CancelInvoke(nameof(EmptyDebugDisplay));
+        Invoke(nameof(EmptyDebugDisplay), 1.0f);
 
         Debug.Log(GetStaffType());
     }
@@ -91,6 +99,24 @@ public class world_manager : MonoBehaviour
     private StaffType GetStaffType()
     {
         return player.GetComponent<staff>().staffType;
+    }
+
+    private void ChangeDebugDisplay(String text)
+    {
+        TextMeshProUGUI debugDisplay = canvas.transform.Find("DebugDisplay").GetComponent<TextMeshProUGUI>();
+        debugDisplay.text = text;
+    }
+
+    private void ChangeDebugDisplay(String text, Color color)
+    {
+        TextMeshProUGUI debugDisplay = canvas.transform.Find("DebugDisplay").GetComponent<TextMeshProUGUI>();
+        debugDisplay.text = text;
+        debugDisplay.color = color;
+    }
+
+    private void EmptyDebugDisplay()
+    {
+        ChangeDebugDisplay("");
     }
 
 }
