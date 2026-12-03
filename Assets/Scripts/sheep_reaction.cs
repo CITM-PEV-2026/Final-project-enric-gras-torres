@@ -2,27 +2,27 @@ using UnityEngine;
 
 public class sheep_reaction : MonoBehaviour
 {
-    public Transform wings;          // l'objecte "alas"
-    public Animator wingsAnimator;   // l'Animator de les ales
-    public float flyHeight = 3f;     // alçada màxima en utopia
-    public float fallDepth = 0.2f;   // quant baixa en caure (per quedar al terra)
-    public float smooth = 2f;        // velocitat del canvi
+    public float topHeight = 200f;   // alçada final (dalt de tot)
+    public float riseSpeed = 4f;    // velocitat de pujada
+    public float fallSpeed = 15f;    // velocitat de baixada
 
-    private float targetState;
-    private float currentState;
+    private float state;
+    private float height;
+    private float fall;
     private Vector3 startPos;
     private Quaternion startRot;
-    private Vector3 wingsStartScale;
+    private GameObject wings;
 
     private void Start()
     {
         startPos = transform.position;
         startRot = transform.rotation;
-        wingsStartScale = wings.localScale;
 
-        targetState = world_manager.Instance.worldState;
-        currentState = targetState;
+        wings = GameObject.Find("alas");
+        if (wings != null)
+            wings.transform.SetParent(transform, true);
 
+        state = world_manager.Instance.worldState;
         world_manager.Instance.OnWorldStateChanged += OnChanged;
     }
 
@@ -32,27 +32,31 @@ public class sheep_reaction : MonoBehaviour
             world_manager.Instance.OnWorldStateChanged -= OnChanged;
     }
 
-    private void OnChanged(float newState)
+    private void OnChanged(float newState)  
     {
-        targetState = newState;
+        state = newState;
     }
 
     private void Update()
     {
-        // Apropa poc a poc el valor visible cap al valor real (canvi gradual)
-        currentState = Mathf.Lerp(currentState, targetState, Time.deltaTime * smooth);
+        // UTOPIA: puja sense parar fins a dalt de tot
+        if (state > 0f)
+            height = Mathf.MoveTowards(height, topHeight, riseSpeed * Time.deltaTime);
+        // NEUTRAL o DISTOPIA: baixa al terra
+        else
+            height = Mathf.MoveTowards(height, 0f, fallSpeed * Time.deltaTime);
 
-        float utopia = Mathf.Max(currentState, 0f);     // 0 a 1
-        float dystopia = Mathf.Max(-currentState, 0f);  // 0 a 1
+        // DISTOPIA: cau de costat com morta
+        float targetFall = 0f;
+        if (state < 0f && height <= 0f)
+            targetFall = 1f;
 
-        // UTOPIA: les ales apareixen, bateguen i l'ovella vola
-        wings.localScale = wingsStartScale * utopia;
-        wingsAnimator.speed = utopia * 2f;
+        fall = Mathf.Lerp(fall, targetFall, Time.deltaTime * 8f);
 
-        // DISTOPIA: l'ovella cau de costat al terra
-        transform.rotation = startRot * Quaternion.Euler(0f, 0f, dystopia * 90f);
-        transform.position = startPos
-                           + Vector3.up * utopia * flyHeight
-                           - Vector3.up * dystopia * fallDepth;
+        transform.rotation = startRot * Quaternion.Euler(0f, 0f, fall * 180f);
+        transform.position = startPos + Vector3.up * height - Vector3.up * fall * 0.2f;
+
+        if (wings != null)
+            wings.SetActive(state > 0f);
     }
 }
