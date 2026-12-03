@@ -102,6 +102,15 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
+                    ""name"": ""Jump"",
+                    ""type"": ""Button"",
+                    ""id"": ""cc529b19-e0c0-4861-92f7-6073266b49d5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Cast"",
                     ""type"": ""Button"",
                     ""id"": ""7e9eb672-6235-42f8-93ec-84985058d89e"",
@@ -188,6 +197,17 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
                     ""action"": ""Cast"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4040d58c-9a5e-47f0-86d6-f67d2eb9056d"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -253,6 +273,7 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
         // CharacterController
         m_CharacterController = asset.FindActionMap("CharacterController", throwIfNotFound: true);
         m_CharacterController_Movement = m_CharacterController.FindAction("Movement", throwIfNotFound: true);
+        m_CharacterController_Jump = m_CharacterController.FindAction("Jump", throwIfNotFound: true);
         m_CharacterController_Cast = m_CharacterController.FindAction("Cast", throwIfNotFound: true);
         // DebugMode
         m_DebugMode = asset.FindActionMap("DebugMode", throwIfNotFound: true);
@@ -339,6 +360,7 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_CharacterController;
     private List<ICharacterControllerActions> m_CharacterControllerActionsCallbackInterfaces = new List<ICharacterControllerActions>();
     private readonly InputAction m_CharacterController_Movement;
+    private readonly InputAction m_CharacterController_Jump;
     private readonly InputAction m_CharacterController_Cast;
     /// <summary>
     /// Provides access to input actions defined in input action map "CharacterController".
@@ -355,6 +377,10 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "CharacterController/Movement".
         /// </summary>
         public InputAction @Movement => m_Wrapper.m_CharacterController_Movement;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterController/Jump".
+        /// </summary>
+        public InputAction @Jump => m_Wrapper.m_CharacterController_Jump;
         /// <summary>
         /// Provides access to the underlying input action "CharacterController/Cast".
         /// </summary>
@@ -388,6 +414,9 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
             @Movement.started += instance.OnMovement;
             @Movement.performed += instance.OnMovement;
             @Movement.canceled += instance.OnMovement;
+            @Jump.started += instance.OnJump;
+            @Jump.performed += instance.OnJump;
+            @Jump.canceled += instance.OnJump;
             @Cast.started += instance.OnCast;
             @Cast.performed += instance.OnCast;
             @Cast.canceled += instance.OnCast;
@@ -405,6 +434,9 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
             @Movement.started -= instance.OnMovement;
             @Movement.performed -= instance.OnMovement;
             @Movement.canceled -= instance.OnMovement;
+            @Jump.started -= instance.OnJump;
+            @Jump.performed -= instance.OnJump;
+            @Jump.canceled -= instance.OnJump;
             @Cast.started -= instance.OnCast;
             @Cast.performed -= instance.OnCast;
             @Cast.canceled -= instance.OnCast;
@@ -564,6 +596,13 @@ public partial class @MyActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMovement(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnJump(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Cast" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

@@ -2012,8 +2012,13 @@ MonoBehaviour:
   minPitch: -85
   maxPitch: 85
   lockCursor: 1
-  moveSpeed: 5
+  moveSpeed: 10
   pushForce: 2
+  jumpInitialVelocity: 10
+  maxJumpHoldTime: 0.5
+  jumpHoldAcceleration: 15
+  jumpReleaseMultiplier: 0.4
+  gravity: -20
 --- !u!114 &1107182628
 MonoBehaviour:
   m_ObjectHideFlags: 0
