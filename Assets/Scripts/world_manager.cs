@@ -1,5 +1,9 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.XR;
 
 public class world_manager : MonoBehaviour
 {
@@ -10,9 +14,15 @@ public class world_manager : MonoBehaviour
 
     public event Action<float> OnWorldStateChanged;
 
+    public bool debugMode = false;
+    private MyActions controls;
+    public GameObject player;
+
     private void Awake()
     {
         Instance = this;
+
+        controls = new MyActions();
     }
 
     public void AddModifier(float amount)
@@ -36,4 +46,51 @@ public class world_manager : MonoBehaviour
     {
         
     }
+
+    private void OnEnable()
+    {
+        controls.CharacterController.Enable();
+        controls.DebugMode.PlayerType.performed += OnPlayerTypeChange;
+    }
+
+    private void OnDisable() {
+        controls.DebugMode.PlayerType.performed -= OnPlayerTypeChange;
+        controls.CharacterController.Disable();
+    }
+
+    private void OnPlayerTypeChange(InputAction.CallbackContext context)
+    {
+
+        if (!debugMode) return;
+
+        StaffType staffType = player.GetComponent<staff>().staffType;
+
+        switch (context.control)
+        {
+            case KeyControl key when key.keyCode == Key.Digit1:
+                ChangeStaffType(StaffType.Human);
+                break;
+
+            case KeyControl key when key.keyCode == Key.Digit2:
+                ChangeStaffType(StaffType.Angel);
+                break;
+
+            case KeyControl key when key.keyCode == Key.Digit3:
+                ChangeStaffType(StaffType.Demon);
+                break;
+        }
+
+        Debug.Log(GetStaffType());
+    }
+
+    private void ChangeStaffType(StaffType staffType)
+    {
+        player.GetComponent<staff>().staffType = staffType;
+    }
+
+    private StaffType GetStaffType()
+    {
+        return player.GetComponent<staff>().staffType;
+    }
+
 }
