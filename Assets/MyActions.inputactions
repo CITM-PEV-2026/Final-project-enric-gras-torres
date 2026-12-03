@@ -104,6 +104,56 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "DebugMode",
+            "id": "29b75fa7-101f-4d93-9182-dd4f78d660c5",
+            "actions": [
+                {
+                    "name": "PlayerType",
+                    "type": "Button",
+                    "id": "9510e884-efd9-4d57-836c-2eaac293085d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f2271892-4da8-4cae-b486-33bd2c0c4ef6",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlayerType",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b91867ca-0976-47e2-b215-dffa69a39c2b",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlayerType",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "889114bc-8e47-4389-ada3-2f6fc6564574",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlayerType",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [

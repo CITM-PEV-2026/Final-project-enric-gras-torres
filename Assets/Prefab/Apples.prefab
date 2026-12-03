@@ -9442,11 +9442,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2256694116551106825, guid: be789b306eb2a014e99f685c5bceb55b, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2818428740745634025, guid: be789b306eb2a014e99f685c5bceb55b, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4586048353646649504, guid: be789b306eb2a014e99f685c5bceb55b, type: 3}
       propertyPath: m_Name
