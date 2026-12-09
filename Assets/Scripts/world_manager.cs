@@ -53,10 +53,12 @@ public class world_manager : MonoBehaviour
     {
         controls.DebugMode.Enable();
         controls.DebugMode.PlayerType.performed += OnPlayerTypeChange;
+        Instance.OnWorldStateChanged += OnChanged;
     }
 
     private void OnDisable() {
         controls.DebugMode.PlayerType.performed -= OnPlayerTypeChange;
+        Instance.OnWorldStateChanged -= OnChanged;
         controls.DebugMode.Disable();
     }
 
@@ -119,4 +121,10 @@ public class world_manager : MonoBehaviour
         ChangeDebugDisplay("");
     }
 
+    private void OnChanged(float newState)
+    {
+        TextMeshProUGUI worldStateDisplay = canvas.transform.Find("WorldStateDisplay").GetComponent<TextMeshProUGUI>();
+        string stateString = newState > 0.01f ? "<color=#4FC3F7>Utopic</color>" : newState < -0.01f ? "<color=red>Dystopic</color>" : "Neutral";
+        worldStateDisplay.text = "World State: " + newState.ToString("0.00") + " " + stateString;
+    }
 }

@@ -73,8 +73,8 @@ public class tree_behaviour : MonoBehaviour
         {
             Rigidbody rb = appleBodies[i];
 
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
+            //rb.linearVelocity = Vector3.zero;
+            //rb.angularVelocity = Vector3.zero;
             rb.useGravity = false;
             rb.isKinematic = true;
 
