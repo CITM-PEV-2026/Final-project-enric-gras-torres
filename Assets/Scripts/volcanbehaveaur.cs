@@ -1,16 +1,46 @@
 using UnityEngine;
 
-public class volcanbehaveaur : MonoBehaviour
+public class VolcanoEffects : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public ParticleSystem humo;
+    public ParticleSystem piedras;
+    public ParticleSystem confeti;
+
+    public staff jugador;
+
+    private MyActions controls;
+
+    void Awake()
     {
-        
+        controls = new MyActions();
     }
 
-    // Update is called once per frame
+    void OnEnable()
+    {
+        controls.CharacterController.Enable();
+    }
+
+    void OnDisable()
+    {
+        controls.CharacterController.Disable();
+    }
+
     void Update()
     {
-        
+        if (controls.CharacterController.Cast.WasPerformedThisFrame())
+        {
+            if (jugador.staffType == StaffType.Demon)
+            {
+                confeti.Stop();
+                humo.Play();
+                piedras.Play();
+            }
+            else if (jugador.staffType == StaffType.Angel)
+            {
+                humo.Stop();
+                piedras.Stop();
+                confeti.Play();
+            }
+        }
     }
 }
