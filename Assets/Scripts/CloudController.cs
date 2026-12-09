@@ -7,26 +7,26 @@ public class CloudController : MonoBehaviour
 
     [Header("Distòpic")]
     public Color stormColor = new Color(0.25f, 0.25f, 0.28f); // gris fosc
-    public GameObject thunderPrefab;       // el prefab del llamp
+    public GameObject thunder;             // el llamp, ja col·locat a l'escena
     public float thunderThreshold = 0.5f;  // a partir de quanta tempesta surten llamps
-    public float thunderInterval = 3f;     // segons entre llamps
+    public float thunderInterval = 6f;     // segons entre llamps
     public float thunderDuration = 0.4f;   // quant dura el llamp
-    public float thunderScale = 10f;       // mida del llamp
-    public Vector3 thunderOffset = new Vector3(0, -10f, 0); // posició respecte a la base de la núvol
 
     private Vector3 originalScale;
     private Color originalColor;
     private Renderer cloudRenderer;
     private float currentState;
     private float thunderTimer;
-    public float thunderForward = 100f;   // quant s'apropa cap al jugador (davant de la núvol)
+
     void Start()
     {
         originalScale = transform.localScale;
         cloudRenderer = GetComponentInChildren<Renderer>();
         originalColor = cloudRenderer.material.color;
-        thunderTimer = Random.Range(0f, thunderInterval);
         currentState = GetTargetState();
+
+        if (thunder != null)
+            thunder.SetActive(false);
     }
 
     void Update()
@@ -42,15 +42,19 @@ public class CloudController : MonoBehaviour
         // DISTÒPIC: la núvol es torna grisa
         cloudRenderer.material.color = Color.Lerp(originalColor, stormColor, dystopian);
 
-        // DISTÒPIC: surten llamps cada cert temps
+        // DISTÒPIC: el llamp apareix cada thunderInterval segons
         if (dystopian >= thunderThreshold)
         {
             thunderTimer += Time.deltaTime;
             if (thunderTimer >= thunderInterval)
             {
                 thunderTimer = 0f;
-                SpawnThunder();
+                ShowThunder();
             }
+        }
+        else
+        {
+            thunderTimer = 0f;
         }
     }
 
@@ -69,34 +73,16 @@ public class CloudController : MonoBehaviour
         }
     }
 
-    void SpawnThunder()
+    void ShowThunder()
     {
-        // Centre visible de la núvol
-        Bounds cloud = cloudRenderer.bounds;
-        Vector3 pos = cloud.center;
+        if (thunder == null) return;
+        thunder.SetActive(true);
+        Invoke(nameof(HideThunder), thunderDuration);
+    }
 
-        // Apropa'l una mica cap a la càmera perquè no quedi tapat per la malla
-        if (Camera.main != null)
-        {
-            Vector3 toCamera = (Camera.main.transform.position - pos).normalized;
-            toCamera.y = 0f;
-            pos += toCamera * thunderForward;
-        }
-
-        GameObject thunder = Instantiate(thunderPrefab, pos, Quaternion.identity);
-        thunder.transform.localScale = Vector3.one * thunderScale;
-
-        // Mesura el llamp
-        Renderer[] rs = thunder.GetComponentsInChildren<Renderer>();
-        Bounds b = rs[0].bounds;
-        foreach (Renderer r in rs) b.Encapsulate(r.bounds);
-
-        // La punta de dalt del llamp al centre de la núvol (+ offset)
-        thunder.transform.position += new Vector3(
-            pos.x - b.center.x,
-            pos.y + thunderOffset.y - b.max.y,
-            pos.z - b.center.z);
-
-        Destroy(thunder, thunderDuration);
+    void HideThunder()
+    {
+        if (thunder != null)
+            thunder.SetActive(false);
     }
 }
