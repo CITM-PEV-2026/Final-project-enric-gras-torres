@@ -1755,7 +1755,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 17eb2562d9df4dc4cbd41127967ffa8b, type: 2}
+  - {fileID: 2100000, guid: e823cd5b5d27c0f4b8256e7c12ee3e6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6658,38 +6658,6 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: -2170210062842457035, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
     - {fileID: -2688211036754535390, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 9011568204727936074, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -5419801501333545258, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 8466949976026553858, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 3255123119605627166, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -1251026825864552442, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -2396119085902620847, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 6462572106078029671, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 6008731447679328118, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -5073720800509053504, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 3966016227531443408, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 8228010629542421928, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 4996881554991110564, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 4749185806200777771, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 3636420586000524082, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 7603323605832490955, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -1429574920990371588, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 956240143890650495, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -4117106397001793952, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 7501714573242104927, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 4194248964668795520, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 3883480189946979886, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 4064176723953590957, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -3024970987834902581, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -9177535039145148473, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: -7484226465974519214, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 6443651601089855719, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 9214870150086333163, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 2692284472832335834, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 5610074523152478672, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 7420478602412433741, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 3796745927118253005, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
-    - {fileID: 7581100652242411978, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4a725110e792a0046831f58e46a12a5a, type: 3}
       insertIndex: -1
@@ -7534,6 +7502,54 @@ MonoBehaviour:
   distopicBullet: {fileID: 4789965091208906027, guid: 0565ec4523595954db718c755eccad8c, type: 3}
   utopicBullet: {fileID: 5142976308558476734, guid: 54b524291ec9073449ed4e9c8f25cf43, type: 3}
   staffType: 1
+--- !u!1 &1194386602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1194386604}
+  - component: {fileID: 1194386603}
+  m_Layer: 0
+  m_Name: Sky
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1194386603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194386602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83886ac3bed8f5249af311bbfd8b2bf3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sky_behaviour
+  utopicColor: {r: 0, g: 1, b: 1, a: 1}
+  neutralColor: {r: 1, g: 1, b: 1, a: 1}
+  dystopicColor: {r: 1, g: 0, b: 0, a: 1}
+  velocidad: 0.5
+--- !u!4 &1194386604
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194386602}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -191.78937, y: 15.00983, z: 99.26872}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1239782785
 GameObject:
   m_ObjectHideFlags: 0
@@ -8216,7 +8232,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dc3e396025bcd747912b03b6ec0745f, type: 2}
+  - {fileID: 2100000, guid: e823cd5b5d27c0f4b8256e7c12ee3e6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8239,7 +8255,7 @@ ParticleSystemRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_RenderMode: 0
+  m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
@@ -21066,3 +21082,4 @@ SceneRoots:
   - {fileID: 463016826368247846}
   - {fileID: 1964560599}
   - {fileID: 403150333}
+  - {fileID: 1194386604}
