@@ -14,7 +14,7 @@ public class CloudController : MonoBehaviour
     public GameObject thunderPrefab;       // aquí arrossegues el prefab del tro
     public float thunderThreshold = 0.5f;  // a partir de quin grau de tempesta surten trons
     public float thunderInterval = 3f;     // segons entre trons
-    public Vector3 thunderOffset = new Vector3(0, -3f, 0); // on apareix el tro respecte a la núvol
+    public Vector3 thunderOffset = new Vector3(0, -3 , 0); // on apareix el tro respecte a la núvol
     public float thunderDuration = 0.4f;   // quant dura el tro
 
     private Vector3 originalScale;
@@ -22,6 +22,10 @@ public class CloudController : MonoBehaviour
     private Renderer cloudRenderer;
     private float currentState;            // estat suavitzat (-1 a 1, 0 = neutral)
     private float thunderTimer;
+
+    public float thunderScale = 20f;   // multiplica la mida del tro
+    public float thunderSpread = 30f;  // radi al voltant del jugador
+    public float thunderSize = 0.5f;   // alçada del llamp respecte a la núvol (1 = tant com la núvol)
 
     void Start()
     {
@@ -77,8 +81,44 @@ public class CloudController : MonoBehaviour
 
     void SpawnThunder()
     {
+        Bounds cloud = cloudRenderer.bounds;
+
+        // Posició horitzontal: dins de l'amplada de la núvol
+        float x = cloud.center.x + Random.Range(-cloud.extents.x, cloud.extents.x) * 0.5f;
+        float z = cloud.center.z + Random.Range(-cloud.extents.z, cloud.extents.z) * 0.5f;
+
         GameObject thunder = Instantiate(
-            thunderPrefab, transform.position + thunderOffset, Quaternion.identity);
+            thunderPrefab,
+            new Vector3(x, cloud.min.y, z),
+            Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
+
+        Renderer[] rs = thunder.GetComponentsInChildren<Renderer>();
+        if (rs.Length > 0)
+        {
+            // Mida: una part de l'alçada de la núvol
+            Bounds tb = GetBounds(rs);
+            float scale = (cloud.size.y * thunderSize) / tb.size.y;
+            thunder.transform.localScale *= scale;
+
+            // Recalcula la mida després d'escalar
+            tb = GetBounds(rs);
+
+            // La punta de dalt toca la base de la núvol (una mica endins perquè surti d'ella)
+            float topY = cloud.min.y + cloud.size.y * 0.1f;
+
+            thunder.transform.position += new Vector3(
+                x - tb.center.x,
+                topY - tb.max.y,
+                z - tb.center.z);
+        }
+
         Destroy(thunder, thunderDuration);
+    }
+
+    Bounds GetBounds(Renderer[] rs)
+    {
+        Bounds b = rs[0].bounds;
+        foreach (Renderer r in rs) b.Encapsulate(r.bounds);
+        return b;
     }
 }

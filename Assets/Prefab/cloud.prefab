@@ -89,11 +89,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ec55bfa31ffe2840987313f7abf353a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CloudController
-  state: 1
-  shrinkSpeed: 0.2
+  utopiaIsPositive: 1
+  smoothSpeed: 0.5
   stormColor: {r: 0.25, g: 0.25, b: 0.28, a: 1}
-  colorChangeSpeed: 1
-  thunderPrefab: {fileID: 3119631072754441888, guid: ad7c533ffdccb4d40b0a738a3679cefe, type: 3}
+  thunderPrefab: {fileID: 3132292612690094340, guid: 98cd73ea71cea0447967e027e956435d, type: 3}
+  thunderThreshold: 0.5
   thunderInterval: 3
   thunderOffset: {x: 0, y: -3, z: 0}
   thunderDuration: 0.4
+  thunderScale: 30
+  thunderSpread: 30

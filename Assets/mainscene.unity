@@ -962,6 +962,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderScale
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderPrefab
+      value: 
+      objectReference: {fileID: 3132292612690094340, guid: 98cd73ea71cea0447967e027e956435d, type: 3}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderSpread
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderInterval
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderOffset.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4834715161878508907, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
       propertyPath: m_Name
       value: cloud 3
@@ -4993,6 +5013,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderScale
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderPrefab
+      value: 
+      objectReference: {fileID: 3132292612690094340, guid: 98cd73ea71cea0447967e027e956435d, type: 3}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderSpread
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderInterval
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderOffset.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4834715161878508907, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
       propertyPath: m_Name
       value: cloud 2
@@ -6238,6 +6278,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderScale
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderPrefab
+      value: 
+      objectReference: {fileID: 3132292612690094340, guid: 98cd73ea71cea0447967e027e956435d, type: 3}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderSpread
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderInterval
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373590364321195670, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
+      propertyPath: thunderOffset.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4834715161878508907, guid: ce3cb4296df3f494e9b322bedf4e86ab, type: 3}
       propertyPath: m_Name
       value: cloud 1
