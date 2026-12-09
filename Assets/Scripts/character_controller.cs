@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 [RequireComponent(typeof(CharacterController))]
 public class character_controller : MonoBehaviour
 {
     [SerializeField] private Transform cameraTransform;
+    private Camera playerCamera;
 
     [SerializeField] private float mouseSensitivity = 0.1f;
     [SerializeField] private float minPitch = -85f;
@@ -18,6 +20,7 @@ public class character_controller : MonoBehaviour
     private CharacterController controller;
     private Vector2 moveInput;
     private float pitch;
+    float targetFOV = 60f;
 
     public float jumpInitialVelocity = 3f;
     public float maxJumpHoldTime = 0.6f;
@@ -29,10 +32,14 @@ public class character_controller : MonoBehaviour
     private float jumpHoldTimer = 0f;
     private bool isJumping = false;
 
+    public float additionalRunSpeed = 2.0f;
+    private bool isRunning = false;
+
     private void Awake()
     {
         controls = new MyActions();
         controller = GetComponent<CharacterController>();
+        Camera playerCamera = cameraTransform.gameObject.GetComponent<Camera>();
     }
 
     private void Start()
@@ -49,16 +56,25 @@ public class character_controller : MonoBehaviour
         controls.CharacterController.Enable();
         controls.CharacterController.Movement.performed += OnMove;
         controls.CharacterController.Movement.canceled += OnMove;
+
         controls.CharacterController.Jump.started += OnJumpStart;
         controls.CharacterController.Jump.canceled += OnJumpStop;
+
+        controls.CharacterController.Run.started += OnRunStart;
+        controls.CharacterController.Run.canceled += OnRunStop;
     }
 
     private void OnDisable()
     {
         controls.CharacterController.Movement.performed -= OnMove;
         controls.CharacterController.Movement.canceled -= OnMove;
+
         controls.CharacterController.Jump.started -= OnJumpStart;
         controls.CharacterController.Jump.canceled -= OnJumpStop;
+
+        controls.CharacterController.Run.started -= OnRunStart;
+        controls.CharacterController.Run.canceled -= OnRunStop;
+
         controls.CharacterController.Disable();
     }
 
@@ -71,6 +87,9 @@ public class character_controller : MonoBehaviour
     {
         HandleLook();
         HandleMovement();
+
+        Camera camera = cameraTransform.gameObject.GetComponent<Camera>();
+        camera.fieldOfView = Mathf.Lerp(camera.fieldOfView, targetFOV, 5f * Time.deltaTime);
     }
 
     private void HandleLook()
@@ -98,7 +117,7 @@ public class character_controller : MonoBehaviour
     private void HandleMovement()
     {
         Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y);
-        movement = transform.TransformDirection(movement) * moveSpeed;
+        movement = transform.TransformDirection(movement) * (moveSpeed + UpdateRun());
 
         // Ground detection
         if (controller.isGrounded && verticalVelocity < 0f)
@@ -163,4 +182,27 @@ public class character_controller : MonoBehaviour
 
         isJumping = false;
     }
+
+    private float UpdateRun()
+    {
+        if (isRunning)
+        {
+            return additionalRunSpeed;
+        }
+
+        return 0.0f;
+    }
+
+    private void OnRunStart(InputAction.CallbackContext context)
+    {
+        targetFOV = 90f;
+        isRunning = true;
+    }
+
+    private void OnRunStop(InputAction.CallbackContext context)
+    {
+        targetFOV = 60f;
+        isRunning = false;
+    }
+
 }
