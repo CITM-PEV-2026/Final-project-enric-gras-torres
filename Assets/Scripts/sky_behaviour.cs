@@ -2,32 +2,56 @@ using UnityEngine;
 
 public class sky_behaviour : MonoBehaviour
 {
-    private float worldModifier = 0.1f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Color utopicColor = Color.white;
+    public Color neutralColor = Color.cyan;
+    public Color dystopicColor = Color.red;
+
+    public float velocidad = 0.5f;
+
+    Material skybox;
+    float targetState;
+    float currentState;
+
     void Start()
     {
-        
+        skybox = new Material(RenderSettings.skybox);
+        RenderSettings.skybox = skybox;
+
+        currentState = targetState;
+        ApplyColor();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    private void OnEnable()
+    void OnEnable()
     {
         world_manager.Instance.OnWorldStateChanged += OnChanged;
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
-        world_manager.Instance.OnWorldStateChanged -= OnChanged;
+        if (world_manager.Instance != null)
+            world_manager.Instance.OnWorldStateChanged -= OnChanged;
     }
 
-    private void OnChanged(float newState)
+    void OnChanged(float newState)
     {
+        targetState = Mathf.Clamp(newState, -1f, 1f);
+    }
 
+    void Update()
+    {
+        currentState = Mathf.MoveTowards(currentState, targetState, velocidad * Time.deltaTime);
+        ApplyColor();
+    }
 
-    }//world_manager.Instance.AddModifier(worldModifier);
+    void ApplyColor()
+    {
+        Color c;
+
+        if (currentState >= 0f)
+            c = Color.Lerp(neutralColor, utopicColor, currentState);
+        else
+            c = Color.Lerp(neutralColor, dystopicColor, -currentState);
+
+        skybox.SetColor("_SkyTint", c);
+    }
 }
