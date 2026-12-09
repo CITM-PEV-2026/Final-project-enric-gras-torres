@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class sky_behaviour : MonoBehaviour
 {
+    private float worldModifier = 0.1f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,6 +22,12 @@ public class sky_behaviour : MonoBehaviour
 
     private void OnDisable()
     {
-        world_manager.Instance.OnWorldStateChanged += OnChanged;
+        world_manager.Instance.OnWorldStateChanged -= OnChanged;
     }
+
+    private void OnChanged(float newState)
+    {
+
+
+    }//world_manager.Instance.AddModifier(worldModifier);
 }
