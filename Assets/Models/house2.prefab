@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 765733752149256109}
   - component: {fileID: 8780582448734008211}
   - component: {fileID: 4039198202277202622}
+  - component: {fileID: 3638067339745789121}
   m_Layer: 0
   m_Name: house2
   m_TagString: Untagged
@@ -94,3 +95,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3638067339745789121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3303019623281423045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40ed745dfebcfb04fbc5ee362ec948d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::village_house
+  cloudPrefab: {fileID: 0}
+  cloudOffset: {x: 0, y: -1, z: 0}
+  altura: 5
+  velocitat: 2
+  firePrefab: {fileID: 0}
+  colorDanyat: {r: 0.15, g: 0.1, b: 0.08, a: 1}
