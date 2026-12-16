@@ -95,9 +95,7 @@ public class staff : MonoBehaviour
         else if (staffType == StaffType.Demon) bulletPrefab = distopicBullet;
 
         GameObject newBullet = Instantiate(bulletPrefab, spawnPosition, cameraTransform.rotation);
-        newBullet.GetComponent<Rigidbody>().AddForce(direction * bulletSpeed, ForceMode.VelocityChange);
-
-        Destroy(newBullet, 3f);        
+        newBullet.GetComponent<Rigidbody>().AddForce(direction * bulletSpeed, ForceMode.VelocityChange);     
     }
 
     private void RenderStaff(string staffName)

@@ -12,11 +12,13 @@ public class bulletscript : MonoBehaviour
             GameObject fx = Instantiate(explosionPrefab, transform.position, transform.rotation);
             Destroy(fx, 3f);
         }
+        Destroy(gameObject, 60);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (exploded || collision.gameObject.CompareTag("Player")) return;
+        if (exploded || collision.gameObject.CompareTag("Player")
+            || collision.gameObject.CompareTag("Utopic Bullet") || collision.gameObject.CompareTag("Distopic Bullet")) return;
         exploded = true;
 
         ContactPoint contact = collision.GetContact(0);
