@@ -7,13 +7,13 @@ public class sheep_reaction : MonoBehaviour
     public float fallSpeed = 15f;
 
     [Header("Caiguda de costat")]
-    public Vector3 axisFall = new Vector3(0f, 0f, 1f); // eix del món al voltant del qual es gira
-    public float fallAngle = 90f;                      // graus (posa -90 per girar cap a l'altre costat)
+    public Vector3 axisFall = new Vector3(0f, 0f, 1f); 
+    public float fallAngle = 90f;                      
     public float fallDrop = 0.2f;                      // quant baixa en estar de costat
     public float fallTurnSpeed = 6f;                   // velocitat del gir
 
     public GameObject crossesContainer;
-    public GameObject wings;                           // opcional: arrossega "alas" aquí
+    public GameObject wings;                         
 
     private Renderer[] crossRenderers;
 
@@ -74,7 +74,7 @@ public class sheep_reaction : MonoBehaviour
         bool utopic = state > 0.05f;
         bool distopic = state < -0.05f;
 
-        // UTOPIA: puja; NEUTRAL/DISTOPIA: baixa
+        // UTOPIA: puja
         if (utopic)
             height = Mathf.MoveTowards(height, topHeight, riseSpeed * Time.deltaTime);
         else
@@ -89,7 +89,7 @@ public class sheep_reaction : MonoBehaviour
             wings.SetActive(utopic);
     }
 
-    // S'aplica després de l'Animator perquè no sobreescrigui la rotació
+
     private void LateUpdate()
     {
         Quaternion gir = Quaternion.AngleAxis(fall * fallAngle, axisFall.normalized);
